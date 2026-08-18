@@ -1,0 +1,20 @@
+<section class="summary" aria-label="Resumen operativo">
+  <article><span class="metric-label">AUTOMATIZACIONES</span><strong>{{ automations().length }}</strong><small>Registradas en catálogo</small></article>
+  <article><span class="metric-label">ACTIVAS</span><strong class="success">{{ activeCount() }}</strong><small>En ejecución o disponibles</small></article>
+  <article><span class="metric-label">ÁREAS</span><strong>{{ departments().length }}</strong><small>Con procesos documentados</small></article>
+</section>
+
+<section class="panel">
+  <div class="panel-heading"><div><h2>Catálogo de automatizaciones</h2><p>Administra los activos de automatización de toda la organización.</p></div><button class="primary" (click)="showForm.set(!showForm())">{{ showForm() ? 'Cancelar' : '+ Registrar automatización' }}</button></div>
+  @if (showForm()) { <form [formGroup]="form" (ngSubmit)="submit()" class="registration-form">
+    <label>Nombre<input formControlName="name" placeholder="Ej. Consolidación de indicadores" /></label>
+    <label>Área<select formControlName="department_id"><option value="" disabled>Selecciona un área</option>@for (department of departments(); track department.id) { <option [value]="department.id">{{ department.name }}</option> }</select></label>
+    <label>Responsable<input formControlName="owner" placeholder="Equipo o persona responsable" /></label>
+    <label>Estado<select formControlName="status"><option value="draft">Borrador</option><option value="active">Activa</option><option value="paused">Pausada</option></select></label>
+    <label>Tecnología<input formControlName="technology" placeholder="Python, Power Automate..." /></label>
+    <label class="wide">Descripción<textarea formControlName="description" rows="2" placeholder="Objetivo y alcance del proceso"></textarea></label>
+    <div class="wide actions"><button class="primary" type="submit" [disabled]="saving()">{{ saving() ? 'Guardando…' : 'Guardar registro' }}</button></div>
+  </form> }
+  @if (error()) { <p class="error">{{ error() }}</p> }
+  @if (loading()) { <p class="empty">Cargando catálogo…</p> } @else if (!automations().length) { <div class="empty"><strong>Aún no hay automatizaciones registradas.</strong><span>Empieza por documentar el primer proceso del área.</span></div> } @else { <div class="table-wrap"><table><thead><tr><th>Automatización</th><th>Área</th><th>Responsable</th><th>Tecnología</th><th>Estado</th></tr></thead><tbody>@for (item of automations(); track item.id) { <tr><td><strong>{{ item.name }}</strong><small>{{ item.description || 'Sin descripción' }}</small></td><td>{{ item.department.name }}</td><td>{{ item.owner }}</td><td>{{ item.technology || '—' }}</td><td><span class="badge" [class.active]="item.status === 'active'" [class.paused]="item.status === 'paused'">{{ item.status }}</span></td></tr> }</tbody></table></div> }
+</section>
