@@ -5,7 +5,7 @@ import { Automation, AutomationCreate, Department } from '../models/administrati
 @Injectable({ providedIn: 'root' })
 export class AdministrationApiService {
   private readonly http = inject(HttpClient);
-  private readonly endpoint = 'http://localhost:8000/api/v1/administration';
+  private readonly endpoint = 'http://localhost:9001/api/v1/administration';
 
   departments() { return this.http.get<Department[]>(`${this.endpoint}/departments`); }
   automations() { return this.http.get<Automation[]>(`${this.endpoint}/automations`); }

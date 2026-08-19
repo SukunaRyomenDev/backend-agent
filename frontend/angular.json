@@ -14,5 +14,8 @@
         "test": { "builder": "@angular/build:unit-test", "options": { "tsConfig": "tsconfig.spec.json", "polyfills": ["zone.js"] } }
       }
     }
+  },
+  "cli": {
+    "analytics": false
   }
 }
